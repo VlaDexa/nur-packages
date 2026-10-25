@@ -11,12 +11,12 @@
   # Can be overriden to x86_64_v3, and possibly arm64 but I can't test the last one.
   # I'm probably using v3
   archVersion ? "x86_64",
+  gitUpdater,
 }:
 stdenvNoCC.mkDerivation (
   finalAttrs:
   let
-    pureVersion = lib.removeSuffix "-${archVersion}" finalAttrs.version;
-    fullname = "proton-cachyos-${pureVersion}-slr-${archVersion}";
+    fullname = "proton-cachyos-${finalAttrs.version}-slr-${archVersion}";
     hashes = {
       x86_64 = "sha256-Vb1AvDQLIpgxr3ABPMstM3DFRN1tfUD+6OnhQirMnAQ=";
       x86_64_v3 = "sha256-USZ7wVV069xmGJdtyg6b/pdv7qqLkUkSZEyHiiVIs1o=";
@@ -24,11 +24,11 @@ stdenvNoCC.mkDerivation (
     };
   in
   {
-    pname = "proton-cachyos-bin";
-    version = "11.0-20261015-${archVersion}";
+    pname = "proton-cachyos-bin-${archVersion}";
+    version = "11.0-20261015";
 
     src = fetchzip {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${pureVersion}-slr/${fullname}.tar.xz";
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${finalAttrs.version}-slr/${fullname}.tar.xz";
       hash = hashes.${archVersion};
     };
 
@@ -60,6 +60,12 @@ stdenvNoCC.mkDerivation (
       substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
         --replace-fail "${fullname}" "${steamDisplayName}"
     '';
+
+    passthru.updateScript = gitUpdater {
+      rev-prefix = "cachyos-";
+      rev-suffix = "-slr";
+      url = "https://github.com/CachyOS/proton-cachyos.git";
+    };
 
     /*
       We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
