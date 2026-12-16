@@ -90,6 +90,7 @@ stdenvNoCC.mkDerivation (
         (This is intended for use in the `programs.steam.extraCompatPackages` option only.)
       '';
       homepage = "https://github.com/CachyOS/proton-cachyos";
+      changelog = "https://github.com/CachyOS/proton-cachyos/releases/tag/cachyos-${finalAttrs.version}-slr";
       license = lib.licenses.bsd3;
       maintainers = [
         {
