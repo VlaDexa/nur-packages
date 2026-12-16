@@ -18,14 +18,14 @@ stdenvNoCC.mkDerivation (
   let
     fullname = "proton-cachyos-${finalAttrs.version}-slr-${archVersion}";
     hashes = {
-      x86_64 = "sha256-Vb1AvDQLIpgxr3ABPMstM3DFRN1tfUD+6OnhQirMnAQ=";
-      x86_64_v3 = "sha256-USZ7wVV069xmGJdtyg6b/pdv7qqLkUkSZEyHiiVIs1o=";
-      arm64 = "sha256-xV683d43wjkDyERXknf4yDzQbWVlD3w+Wo4H6AxeIis=";
+      x86_64 = "sha256-U2p6IaV8oX824j2lVS1gv3V2vTn0OmrxgxSj5HFbWBU=";
+      x86_64_v3 = "sha256-xmBPlvACMk1KS+REzPStORjRsPl7E+BKz7dWAZDRnSI=";
+      arm64 = "sha256-QpIDYpiW4C6814MfkJ7J8S+vJ13Lcm+r5FeFj50uHZE=";
     };
   in
   {
     pname = "proton-cachyos-bin-${archVersion}";
-    version = "11.0-20261015";
+    version = "11.0-20261204";
 
     src = fetchzip {
       url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${finalAttrs.version}-slr/${fullname}.tar.xz";
