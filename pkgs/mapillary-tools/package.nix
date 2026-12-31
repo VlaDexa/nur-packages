@@ -6,7 +6,7 @@
   ...
 }:
 
-python3Packages.buildPythonApplication rec {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mapillary-tools";
   version = "0.14.7";
   pyproject = true;
@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication rec {
   src = fetchFromGitHub {
     owner = "mapillary";
     repo = "mapillary_tools";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-V9Ear1yYy+yf0pdICDylBAA+hCz9aWDuPuIqRV4qEUQ=";
   };
 
@@ -40,15 +40,15 @@ python3Packages.buildPythonApplication rec {
 
   pythonRelaxDeps = [ "jsonschema" ];
 
-  propogatedBuildInputs = [ ffmpeg ];
+  propagatedBuildInputs = [ ffmpeg ];
 
   pythonImportsCheck = [ "mapillary_tools" ];
 
   meta = {
     description = "Mapillary image and video import pipeline";
     homepage = "https://github.com/mapillary/mapillary_tools";
-    changelog = "https://github.com/mapillary/mapillary_tools/releases/tag/v${version}";
+    changelog = "https://github.com/mapillary/mapillary_tools/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.bsd3;
     mainProgram = "mapillary_tools";
   };
-}
+})
